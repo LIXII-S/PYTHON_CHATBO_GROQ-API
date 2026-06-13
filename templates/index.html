@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpdesk IT Chatbot</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Helpdesk IT Chatbot</h1>
+        <p>Tanyakan masalah IT Anda, seperti jaringan, perangkat, keamanan, atau aplikasi.</p>
+        <section class="config-panel">
+            <div class="field">
+                <label for="api-key">API Key Groq</label>
+                <input id="api-key" type="password" placeholder="Masukkan API key Groq" autocomplete="off" />
+            </div>
+            <div class="field">
+                <label for="model">Model Groq</label>
+                <select id="model">
+                    <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
+                    <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
+                </select>
+            </div>
+            <div class="button-row">
+                <button type="button" id="save-config">Simpan Konfigurasi</button>
+                <button type="button" id="reset-config" class="secondary">Reset API Key</button>
+                <button type="button" id="clear-chat" class="secondary">Bersihkan Chat</button>
+            </div>
+            <p class="hint">API key disimpan di browser (localStorage) untuk penggunaan pribadi; input dikosongkan setelah simpan demi keamanan.</p>
+        </section>
+        <div class="chat-box" id="chat-box"></div>
+        <form id="chat-form">
+            <textarea id="message" placeholder="Ketik pertanyaan Anda..." required></textarea>
+            <button type="submit">Kirim</button>
+        </form>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
